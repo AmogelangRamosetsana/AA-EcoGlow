@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>   
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+      
+      <style>
+            body{
+                  background-image: url(IMAGES/Background\ Image.jpg);
+            }
+            </style>
+
+      <nav class="navbar"> 
+      <ul>     
+      <li><a href="AboutUs.html" style="color: aliceblue;">AboutUs</a></li>     
+      <li><a href="ContactUs.html" style="color: aliceblue;" >ContactUs</a></li>
+      <li><a href="Gallery.html" style="color: aliceblue;" >Gallery</a></li> 
+      <li><a href="Get Involved.html" style="color: aliceblue;">Get Involved</a></li>    
+      <li><a href="Service.html" style="color: aliceblue;" >Service</a> </li>    
+      <li><a href="Products.html" style="color: aliceblue;" >Products</a></li>    
+      <li><a href="References.html" style="color: aliceblue;" >References</a></li>
+      <li><a href="Contact Form.html" style="color: aliceblue;">Contact form</a></li>
+      </ul>
+      </nav>     
+      
+
+
+
+      <div style="text-align: center;"><img src="IMAGES/Logo.jpg" width="250" height="220"><br></div></p>
+      
+      <div class="paragraph">      
+      <p style="text-align: center;"><b>Luxurious skincare brand inspired by nature,offering gentle cleansers,<br>
+         hydrating face wash and nourishing lotion made with oraganic ingredients.<br>
+         Indulge in the ultimate skincare experience with our premium line of products,crafted<br>
+         with extracts to revitalize your skin. Transform your skincare routine</p></b>
+      
+      </div>
+
+      <center><iframe width="360" height="315" src="https://www.youtube.com/embed/A3ZANxbbw-E?si=KJdBBnRiHN-Ybtku" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></center>
+            
+      
+      <footer>
+            <p><iframe src="https://doc.google.com/forms/d/e/1FAIpQLSegAAVCfxzuK1o9XYoTRBIfgH47auM6tBkmOnPxBLRshFWZhQ/viewform?embedded=true" width="300" height="300" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe></p>
+
+      </footer>
+      <script>
+    
+            document.getElementById('searchForm').addEventListener('submit', function(event) {
+                event.preventDefault();
+                var query = document.getElementById('query').value; 
+                alert('Search query: ' + query); 
+                
+            });
+        
+               
+            window.addEventListener("scroll", function() {
+                var videoFrame = document.getElementById("videoFrame");
+                var videoPosition = videoFrame.getBoundingClientRect().top;
+                var screenHeight = window.innerHeight;
+        
+                if (videoPosition < 0 || videoPosition > screenHeight) {
+                    
+                    videoFrame.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+                }
+            });
+        
+            
+            window.addEventListener("resize", function() {
+                var googleForm = document.getElementById("googleForm");
+                googleForm.height = window.innerHeight * 0.8;
+            });
+        
+            
+            var navLinks = document.querySelectorAll('navbar');
+            navLinks.forEach(function(link) {
+                link.addEventListener('click', function() {
+                    navLinks.forEach(function(link) {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                });
+            });
+          
+        </script>
+
+</body>
+</html>

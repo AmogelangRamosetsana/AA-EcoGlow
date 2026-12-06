@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Contact form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   
+
+<style>
+    body{
+          background-image: url(IMAGES/Background\ Image.jpg);
+    }
+    </style>
+<nav class="navbar">
+   <ul>
+    <li><a href="AboutUs.html" style="color: aliceblue;">AboutUs</a></li>     
+      <li><a href="ContactUs.html" style="color: aliceblue;" >ContactUs</a></li>
+      <li><a href="Gallery.html" style="color: aliceblue;" >Gallery</a></li> 
+      <li><a href="Get Involved.html" style="color: aliceblue;">Get Involved</a></li>    
+      <li><a href="Service.html" style="color: aliceblue;" >Service</a> </li>    
+      <li><a href="Products.html" style="color: aliceblue;" >Products</a></li>    
+      <li><a href="References.html" style="color: aliceblue;" >References</a></li>
+      <li><a href="Contact Form.html" style="color: aliceblue;">Contact form</a></li>
+   </ul>
+    
+
+</nav>
+
+<main>
+    <center>
+        
+    </center>
+    <div class="container">
+        <h1>Contact Form</h1>
+        <form id="contactForm">
+            <label for="name">Name:</label><br>
+            <input type="text" id="name" name="name" placeholder="Your name..."><br>
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email" placeholder="Your email..."><br>
+            <label for="subject">Subject:</label><br>
+            <input type="text" id="subject" name="subject" placeholder="Subject..."><br>
+            <label for="message">Message:</label><br>
+            <textarea id="message" name="message" placeholder="Write something..." style="height:200px"></textarea><br>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</main>
+
+<footer>
+    <br><p>Author: Amogelang Ramosetsana<br>
+        Year: 2024<br>
+        Reach Us: @0727776601 & amoramosetsana@gmail.com<br></b>
+     </p>
+</footer>
+
+<script>
+    
+    document.getElementById('contactForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        var name = document.getElementById('name').value;
+        var email = document.getElementById('email').value;
+        var subject = document.getElementById('subject').value;
+        var message = document.getElementById('message').value;
+        
+        if (name.trim() === '' || email.trim() === '' || subject.trim() === '' || message.trim() === '') {
+            alert('Please fill out all fields.');
+            return;
+        }
+        
+        var body = 'Name: ' + name + '\nEmail: ' + email + '\nSubject: ' + subject + '\nMessage: ' + message;
+        window.location.href = '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+
+   
+    var inputs = document.querySelectorAll('input, textarea');
+    inputs.forEach(function(input) {
+        input.addEventListener('click', function() {
+            if (this.value === this.getAttribute('placeholder')) {
+                this.value = '';
+            }
+        });
+    });
+</script>
+</body>
+</html>
